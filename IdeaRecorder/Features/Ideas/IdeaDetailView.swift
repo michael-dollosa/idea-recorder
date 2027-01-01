@@ -223,7 +223,7 @@ private struct IdeaEditor: View {
                         idea.title = title.trimmed
                         idea.summary = summary.trimmed
                         idea.category = category
-                        idea.tags = tags.split(separator: ",").map { $0.replacing("#", with: "") }.cleaned(limit: 10)
+                        idea.tags = tags.split(separator: ",").map { String($0).replacing("#", with: "") }.cleaned(limit: 10)
                         dismiss()
                     }
                     .disabled(title.trimmed.isEmpty)
