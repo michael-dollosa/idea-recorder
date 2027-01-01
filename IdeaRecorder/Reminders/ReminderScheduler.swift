@@ -9,10 +9,14 @@ import UserNotifications
 final class ReminderScheduler {
     private(set) var notificationsDenied = false
 
-    private var center: UNUserNotificationCenter { .current() }
+    @ObservationIgnored private let notifications: any ReminderNotifications
+
+    init(notifications: any ReminderNotifications = SystemNotifications()) {
+        self.notifications = notifications
+    }
 
     func refreshStatus() async {
-        notificationsDenied = await center.notificationSettings().authorizationStatus == .denied
+        notificationsDenied = await notifications.isDenied()
     }
 
     /// Saves the reminder first, so it still shows in the app if notifications are off.
@@ -34,7 +38,7 @@ final class ReminderScheduler {
     func setDone(_ isDone: Bool, for reminder: IdeaReminder) async {
         reminder.isDone = isDone
         try? reminder.modelContext?.save()
-        if isDone { cancel([reminder]) } else { await schedule(reminder) }
+        await schedule(reminder)
     }
 
     func delete(_ reminder: IdeaReminder) {
@@ -54,30 +58,31 @@ final class ReminderScheduler {
 
     private func cancel(_ reminders: [IdeaReminder]) {
         let ids = reminders.map(\.id.uuidString)
-        center.removePendingNotificationRequests(withIdentifiers: ids)
-        center.removeDeliveredNotifications(withIdentifiers: ids)
+        guard !ids.isEmpty else { return }
+        Task { await notifications.cancel(ids) }
     }
 
+    /// Makes the notification match the reminder: added, moved, or removed.
     private func schedule(_ reminder: IdeaReminder) async {
-        cancel([reminder])
-        guard reminder.dueDate > .now else { return }
-
         let id = reminder.id.uuidString
-        let content = UNMutableNotificationContent()
-        content.title = reminder.title
-        if let idea = reminder.idea {
-            if idea.title != reminder.title { content.body = idea.title }
-            content.userInfo = [NotificationRouter.ideaKey: idea.id.uuidString]
+        guard !reminder.isDone, reminder.dueDate > .now else {
+            await notifications.cancel([id])
+            return
         }
-        content.sound = .default
-        let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: reminder.dueDate)
-        let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)
-
         // Asked here, when the person sets a reminder, so the reason is clear.
-        let granted = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
+        let granted = await notifications.requestPermission()
         notificationsDenied = !granted
-        guard granted, !reminder.isDeleted, !reminder.isDone else { return }
-        try? await center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+        // The person may have changed the reminder while the alert was up.
+        guard granted, !reminder.isDeleted, reminder.modelContext != nil,
+              !reminder.isDone, reminder.dueDate > .now else { return }
+        let ideaTitle = reminder.idea?.title ?? ""
+        await notifications.add(ReminderNotice(
+            id: id,
+            title: reminder.title,
+            body: ideaTitle == reminder.title ? "" : ideaTitle,
+            ideaID: reminder.idea?.id.uuidString,
+            date: reminder.dueDate
+        ))
     }
 }
 

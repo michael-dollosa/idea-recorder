@@ -154,13 +154,65 @@ struct IdeaProcessorTests {
         await p.refreshInsight(for: ideas)
         #expect(p.insight?.headline == "Pattern")
     }
+}
 
-    @Test func deletingAnIdeaDeletesItsReminders() throws {
-        let idea = insert("raw")
-        idea.reminders.append(IdeaReminder(title: "r", dueDate: .now))
-        try container.mainContext.save()
-        ReminderScheduler().delete(idea)
+@MainActor
+@Suite(.timeLimit(.minutes(1)))
+struct ReminderTests {
+    /// Stands in for the system, so tests never touch real notifications.
+    private actor Fake: ReminderNotifications {
+        var scheduled: [String: ReminderNotice] = [:]
+        let allows: Bool
+        init(allows: Bool = true) { self.allows = allows }
+
+        func isDenied() -> Bool { !allows }
+        func requestPermission() -> Bool { allows }
+        func add(_ notice: ReminderNotice) { scheduled[notice.id] = notice }
+        func cancel(_ ids: [String]) { ids.forEach { scheduled[$0] = nil } }
+    }
+
+    private let container = try! ModelContainer(for: Idea.self, configurations: .init(isStoredInMemoryOnly: true))
+
+    private func insertIdea() -> Idea {
+        let idea = Idea(text: "raw", source: .text)
+        container.mainContext.insert(idea)
+        return idea
+    }
+
+    @Test func addingCompletingAndReopeningKeepTheNotificationInStep() async throws {
+        let fake = Fake()
+        let scheduler = ReminderScheduler(notifications: fake)
+        let idea = insertIdea()
+        await scheduler.add(title: "Call", date: .now.addingTimeInterval(3_600), to: idea)
+        let reminder = try #require(idea.reminders.first)
+        let id = reminder.id.uuidString
+        #expect(await fake.scheduled[id]?.title == "Call")
+        #expect(await fake.scheduled[id]?.ideaID == idea.id.uuidString)
+
+        await scheduler.setDone(true, for: reminder)
+        #expect(await fake.scheduled.isEmpty)
+        await scheduler.setDone(false, for: reminder)
+        #expect(await fake.scheduled.count == 1)
+    }
+
+    @Test func aReminderIsKeptWhenNotificationsAreOff() async {
+        let fake = Fake(allows: false)
+        let scheduler = ReminderScheduler(notifications: fake)
+        let idea = insertIdea()
+        await scheduler.add(title: "Call", date: .now.addingTimeInterval(3_600), to: idea)
+        #expect(idea.reminders.count == 1)
+        #expect(scheduler.notificationsDenied)
+        #expect(await fake.scheduled.isEmpty)
+    }
+
+    @Test func deletingAnIdeaDeletesItsRemindersAndNotifications() async throws {
+        let fake = Fake()
+        let scheduler = ReminderScheduler(notifications: fake)
+        let idea = insertIdea()
+        await scheduler.add(title: "Call", date: .now.addingTimeInterval(3_600), to: idea)
+        scheduler.delete(idea)
         #expect(try container.mainContext.fetchCount(FetchDescriptor<IdeaReminder>()) == 0)
         #expect(idea.isRemoved)
+        while await !fake.scheduled.isEmpty { await Task.yield() } // Bounded by the time limit.
     }
 }
