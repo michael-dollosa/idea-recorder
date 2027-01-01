@@ -31,13 +31,16 @@ jobs:
           import json, sys
           found = [d['udid'] for _, ds in sorted(json.load(sys.stdin)['devices'].items()) for d in ds if d['name'] == 'iPhone 17']
           print(found[0])")
+          xcrun simctl bootstatus "$udid" -b > /dev/null
+          # The steps are shown live, so a stuck test can be found in the log.
           xcodebuild test -project IdeaRecorder.xcodeproj -scheme IdeaRecorder \
             -only-testing:${{ matrix.target }} \
             -destination "id=$udid" -resultBundlePath Results.xcresult \
-            -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO > build.log 2>&1 \
-            || { grep -E "error:|failed|Failing|Fatal" build.log | sort -u | head -80; exit 1; }
-          grep -E "warning:" build.log | sort -u || true
-          grep -E "passed|Executed|Test run" build.log || true
+            -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 \
+            -maximum-test-execution-time-allowance 300 2>&1 \
+            | tee build.log \
+            | grep --line-buffered -E "error:|warning:|failed|passed|Failing|Fatal|Executed|Test Case|Test run|    t = "
       - name: Export screenshots
         if: always()
         run: xcrun xcresulttool export attachments --path Results.xcresult --output-path screenshots || true
