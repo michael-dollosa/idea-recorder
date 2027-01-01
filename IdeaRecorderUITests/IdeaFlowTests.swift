@@ -44,9 +44,12 @@ final class IdeaFlowTests: XCTestCase {
         if allow.waitForExistence(timeout: 5) { allow.tap() }
 
         app.tabBars.buttons["Reminders"].tap()
-        XCTAssertTrue(app.staticTexts["Invite people to the walk"].waitForExistence(timeout: 5)
-            || app.switches["Invite people to the walk"].exists)
+        let reminder = app.staticTexts["Invite people to the walk"]
+        XCTAssertTrue(reminder.waitForExistence(timeout: 5))
         capture("5-reminders")
+        // Tapping the text opens the idea; only the circle completes the reminder.
+        reminder.tap()
+        XCTAssertTrue(app.staticTexts["Lunch walk club"].waitForExistence(timeout: 5))
 
         app.tabBars.buttons["Ideas"].tap()
         app.buttons["More"].firstMatch.tap()

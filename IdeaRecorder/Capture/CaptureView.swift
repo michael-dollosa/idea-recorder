@@ -63,7 +63,7 @@ struct CaptureView: View {
         .interactiveDismissDisabled(hasText || recorder.isActive)
         .onChange(of: recorder.transcript) { _, spoken in
             guard !spoken.isEmpty else { return }
-            text = textBeforeVoice.isEmpty ? spoken : textBeforeVoice + " " + spoken
+            text = adding(spoken)
             usedVoice = true
         }
         .task {
@@ -116,11 +116,19 @@ struct CaptureView: View {
         Task { await recorder.start() }
     }
 
+    private func adding(_ spoken: String) -> String {
+        textBeforeVoice.isEmpty ? spoken : textBeforeVoice + " " + spoken
+    }
+
     private func save() {
         isSaving = true
         Task {
+            let wasRecording = recorder.isActive
             await recorder.stop() // Waits for the last spoken words.
-            let idea = Idea(text: text, source: usedVoice ? .voice : .text)
+            // Read those words from the recorder: the editor may not have them yet.
+            let spoken = wasRecording ? recorder.transcript : ""
+            let idea = Idea(text: spoken.isEmpty ? text : adding(spoken),
+                            source: usedVoice || !spoken.isEmpty ? .voice : .text)
             context.insert(idea)
             try? context.save()
             router.show(idea)

@@ -235,6 +235,9 @@ private struct IdeaEditor: View {
 
 /// A round checkbox, as in Apple's Reminders. VoiceOver still reads a toggle.
 struct ChecklistToggleStyle: ToggleStyle {
+    /// False shows only the circle, for rows where the text does something else.
+    var showsLabel = true
+
     func makeBody(configuration: Configuration) -> some View {
         Button {
             configuration.isOn.toggle()
@@ -243,7 +246,9 @@ struct ChecklistToggleStyle: ToggleStyle {
                 Image(systemName: configuration.isOn ? "checkmark.circle.fill" : "circle")
                     .foregroundStyle(configuration.isOn ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
                     .imageScale(.large)
-                configuration.label.frame(maxWidth: .infinity, alignment: .leading)
+                if showsLabel {
+                    configuration.label.frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
             .contentShape(.rect)
         }

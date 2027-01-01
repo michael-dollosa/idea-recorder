@@ -19,6 +19,8 @@ final class IdeaProcessor {
     @ObservationIgnored private let intelligence: any IdeaIntelligence
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private var insightSource: [IdeaDigest] = []
+    /// A newer request replaces one that's still running.
+    @ObservationIgnored private var insightAttempt = 0
 
     private struct SavedInsight: Codable {
         var insight: IdeaInsight
@@ -87,19 +89,21 @@ final class IdeaProcessor {
             return
         }
         refreshAvailability()
-        guard availability == .available, !isGeneratingInsight, force || source != insightSource else { return }
+        guard availability == .available, force || source != insightSource else { return }
 
+        insightAttempt += 1
+        let current = insightAttempt
         isGeneratingInsight = true
         insightFailed = false
-        defer { isGeneratingInsight = false }
+        defer { if current == insightAttempt { isGeneratingInsight = false } }
         do {
             let result = try await intelligence.insight(for: source)
+            guard current == insightAttempt else { return }
             insight = result
             insightSource = source
             defaults.set(try JSONEncoder().encode(SavedInsight(insight: result, source: source)), forKey: Self.insightKey)
-        } catch is CancellationError {
-            return
         } catch {
+            guard current == insightAttempt, !Task.isCancelled else { return }
             insightFailed = true
         }
     }

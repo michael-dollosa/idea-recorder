@@ -53,19 +53,30 @@ struct ReminderRow: View {
 
     var body: some View {
         if !reminder.isDeleted, reminder.modelContext != nil {
-            if showsIdea, let idea = reminder.idea {
-                NavigationLink(value: idea) { row }
-            } else {
-                row
+            Group {
+                if showsIdea, let idea = reminder.idea {
+                    NavigationLink(value: idea) { row }
+                } else {
+                    row
+                }
+            }
+            .swipeActions {
+                Button("Delete", systemImage: "trash", role: .destructive) { scheduler.delete(reminder) }
+                Button("Edit", systemImage: "pencil") { isEditing = true }
+            }
+            .sheet(isPresented: $isEditing) {
+                if let idea = reminder.idea { ReminderEditor(idea: idea, reminder: reminder) }
             }
         }
     }
 
     private var row: some View {
-        Toggle(isOn: Binding(
-            get: { reminder.isDone },
-            set: { isDone in Task { await scheduler.setDone(isDone, for: reminder) } }
-        )) {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Toggle("Complete \(reminder.title)", isOn: Binding(
+                get: { reminder.isDone },
+                set: { isDone in Task { await scheduler.setDone(isDone, for: reminder) } }
+            ))
+            .toggleStyle(ChecklistToggleStyle(showsLabel: false))
             VStack(alignment: .leading, spacing: 2) {
                 Text(reminder.title).strikethrough(reminder.isDone)
                 HStack(spacing: 4) {
@@ -75,14 +86,6 @@ struct ReminderRow: View {
                 .font(.subheadline)
                 .foregroundStyle(isOverdue ? AnyShapeStyle(.red) : AnyShapeStyle(.secondary))
             }
-        }
-        .toggleStyle(.checklist)
-        .swipeActions {
-            Button("Delete", systemImage: "trash", role: .destructive) { scheduler.delete(reminder) }
-            Button("Edit", systemImage: "pencil") { isEditing = true }
-        }
-        .sheet(isPresented: $isEditing) {
-            if let idea = reminder.idea { ReminderEditor(idea: idea, reminder: reminder) }
         }
     }
 }
@@ -99,7 +102,7 @@ struct ReminderEditor: View {
         self.idea = idea
         self.reminder = reminder
         _title = State(initialValue: reminder?.title ?? idea.title)
-        _date = State(initialValue: max(reminder?.dueDate ?? .distantPast, Self.nextHour))
+        _date = State(initialValue: reminder.map(\.dueDate).flatMap { $0 > .now ? $0 : nil } ?? Self.nextHour)
     }
 
     private static var nextHour: Date {
