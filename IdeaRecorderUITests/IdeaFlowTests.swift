@@ -1,0 +1,81 @@
+import XCTest
+
+/// Walks through the app with made-up sample content and keeps a screenshot of each screen.
+final class IdeaFlowTests: XCTestCase {
+    private var app: XCUIApplication!
+
+    @MainActor
+    override func setUp() async throws {
+        continueAfterFailure = false
+        app = XCUIApplication()
+        app.launchArguments = ["-sample-data"]
+    }
+
+    @MainActor
+    private func capture(_ name: String) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
+    @MainActor
+    func testCaptureOrganizeRemindAndDelete() {
+        app.launch()
+        XCTAssertTrue(app.staticTexts["You like bringing people together"].waitForExistence(timeout: 15))
+        capture("1-dashboard")
+        app.swipeUp()
+        capture("2-dashboard-charts")
+
+        app.tabBars.buttons["Ideas"].tap()
+        XCTAssertTrue(app.staticTexts["Ideas"].firstMatch.waitForExistence(timeout: 5))
+        app.buttons["newIdea"].tap()
+        let editor = app.textViews["ideaText"]
+        XCTAssertTrue(editor.waitForExistence(timeout: 5))
+        editor.tap()
+        editor.typeText("um a walking club at lunch, remind me tomorrow to invite people")
+        capture("3-capture")
+        app.buttons["saveIdea"].tap()
+
+        XCTAssertTrue(app.staticTexts["Lunch walk club"].waitForExistence(timeout: 10))
+        capture("4-idea")
+        app.buttons["Add Reminder"].tap()
+        let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Allow"]
+        if allow.waitForExistence(timeout: 5) { allow.tap() }
+
+        app.tabBars.buttons["Reminders"].tap()
+        XCTAssertTrue(app.staticTexts["Invite people to the walk"].waitForExistence(timeout: 5)
+            || app.switches["Invite people to the walk"].exists)
+        capture("5-reminders")
+
+        app.tabBars.buttons["Ideas"].tap()
+        app.buttons["More"].firstMatch.tap()
+        app.buttons["Delete Idea"].firstMatch.tap()
+        let confirm = app.buttons.matching(identifier: "Delete Idea").firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+        XCTAssertTrue(app.staticTexts["Neighborhood tool library"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["Lunch walk club"].exists)
+        capture("6-ideas")
+    }
+
+    /// The layout has to hold up at the largest text size and in Dark Mode.
+    @MainActor
+    func testLargeTextAndDarkMode() {
+        app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
+        XCUIDevice.shared.appearance = .dark
+        app.launch()
+        XCTAssertTrue(app.navigationBars["Dashboard"].waitForExistence(timeout: 15))
+        capture("7-dashboard-large-text-dark")
+        XCUIDevice.shared.appearance = .light
+    }
+
+    /// The real app, with no sample content and the real Apple Intelligence check.
+    @MainActor
+    func testFirstLaunchIsEmptyAndWorks() {
+        app.launchArguments = []
+        app.launch()
+        XCTAssertTrue(app.staticTexts["No Ideas Yet"].waitForExistence(timeout: 15))
+        capture("8-first-launch")
+    }
+}

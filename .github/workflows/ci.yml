@@ -1,0 +1,48 @@
+name: Build and test
+
+on:
+  push:
+    branches: [master, "claude/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test on an iPhone simulator
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          udid=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          found = [d['udid'] for _, ds in sorted(json.load(sys.stdin)['devices'].items()) for d in ds if d['name'] == 'iPhone 17']
+          print(found[0])")
+          xcodebuild test -project IdeaRecorder.xcodeproj -scheme IdeaRecorder \
+            -destination "id=$udid" -resultBundlePath Results.xcresult \
+            -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO > build.log 2>&1 \
+            || { grep -E "error:|failed|Failing|Fatal" build.log | sort -u | head -80; exit 1; }
+          grep -E "warning:" build.log | sort -u || true
+          grep -E "passed|Executed|Test run" build.log || true
+      - name: Build for release
+        run: |
+          xcodebuild build -quiet -project IdeaRecorder.xcodeproj -scheme IdeaRecorder -configuration Release \
+            -destination "generic/platform=iOS" CODE_SIGNING_ALLOWED=NO
+      - name: Export screenshots
+        if: always()
+        run: xcrun xcresulttool export attachments --path Results.xcresult --output-path screenshots || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: |
+            screenshots
+            build.log

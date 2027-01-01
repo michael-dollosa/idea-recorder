@@ -1,0 +1,82 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = { };
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXContainerItemProxy section */
+		A1DEA0000000000000000209 = { isa = PBXContainerItemProxy; containerPortal = A1DEA0000000000000000001; proxyType = 1; remoteGlobalIDString = A1DEA0000000000000000101; remoteInfo = IdeaRecorder; };
+		A1DEA0000000000000000309 = { isa = PBXContainerItemProxy; containerPortal = A1DEA0000000000000000001; proxyType = 1; remoteGlobalIDString = A1DEA0000000000000000101; remoteInfo = IdeaRecorder; };
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A1DEA0000000000000000102 = { isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IdeaRecorder.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1DEA0000000000000000202 = { isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IdeaRecorderTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1DEA0000000000000000302 = { isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IdeaRecorderUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		A1DEA0000000000000000103 = { isa = PBXFileSystemSynchronizedRootGroup; path = IdeaRecorder; sourceTree = "<group>"; };
+		A1DEA0000000000000000203 = { isa = PBXFileSystemSynchronizedRootGroup; path = IdeaRecorderTests; sourceTree = "<group>"; };
+		A1DEA0000000000000000303 = { isa = PBXFileSystemSynchronizedRootGroup; path = IdeaRecorderUITests; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A1DEA0000000000000000104 = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+		A1DEA0000000000000000204 = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+		A1DEA0000000000000000304 = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A1DEA0000000000000000105 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+		A1DEA0000000000000000205 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+		A1DEA0000000000000000305 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A1DEA0000000000000000106 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+		A1DEA0000000000000000206 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+		A1DEA0000000000000000306 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXGroup section */
+		A1DEA0000000000000000002 = { isa = PBXGroup; children = ( A1DEA0000000000000000103, A1DEA0000000000000000203, A1DEA0000000000000000303, A1DEA0000000000000000003, ); sourceTree = "<group>"; };
+		A1DEA0000000000000000003 = { isa = PBXGroup; children = ( A1DEA0000000000000000102, A1DEA0000000000000000202, A1DEA0000000000000000302, ); name = Products; sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A1DEA0000000000000000101 /* IdeaRecorder */ = { isa = PBXNativeTarget; buildConfigurationList = A1DEA0000000000000000107; buildPhases = ( A1DEA0000000000000000106, A1DEA0000000000000000104, A1DEA0000000000000000105, ); buildRules = ( ); dependencies = ( ); fileSystemSynchronizedGroups = ( A1DEA0000000000000000103, ); name = IdeaRecorder; productName = IdeaRecorder; productReference = A1DEA0000000000000000102; productType = "com.apple.product-type.application"; };
+		A1DEA0000000000000000201 /* IdeaRecorderTests */ = { isa = PBXNativeTarget; buildConfigurationList = A1DEA0000000000000000207; buildPhases = ( A1DEA0000000000000000206, A1DEA0000000000000000204, A1DEA0000000000000000205, ); buildRules = ( ); dependencies = ( A1DEA0000000000000000208, ); fileSystemSynchronizedGroups = ( A1DEA0000000000000000203, ); name = IdeaRecorderTests; productName = IdeaRecorderTests; productReference = A1DEA0000000000000000202; productType = "com.apple.product-type.bundle.unit-test"; };
+		A1DEA0000000000000000301 /* IdeaRecorderUITests */ = { isa = PBXNativeTarget; buildConfigurationList = A1DEA0000000000000000307; buildPhases = ( A1DEA0000000000000000306, A1DEA0000000000000000304, A1DEA0000000000000000305, ); buildRules = ( ); dependencies = ( A1DEA0000000000000000308, ); fileSystemSynchronizedGroups = ( A1DEA0000000000000000303, ); name = IdeaRecorderUITests; productName = IdeaRecorderUITests; productReference = A1DEA0000000000000000302; productType = "com.apple.product-type.bundle.ui-testing"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A1DEA0000000000000000001 = { isa = PBXProject; attributes = { BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2700; TargetAttributes = { A1DEA0000000000000000101 = { CreatedOnToolsVersion = 27.0; }; A1DEA0000000000000000201 = { CreatedOnToolsVersion = 27.0; TestTargetID = A1DEA0000000000000000101; }; A1DEA0000000000000000301 = { CreatedOnToolsVersion = 27.0; TestTargetID = A1DEA0000000000000000101; }; }; }; buildConfigurationList = A1DEA0000000000000000004; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = ( en, Base, ); mainGroup = A1DEA0000000000000000002; minimizedProjectReferenceProxies = 1; preferredProjectObjectVersion = 77; productRefGroup = A1DEA0000000000000000003; projectDirPath = ""; projectRoot = ""; targets = ( A1DEA0000000000000000101, A1DEA0000000000000000201, A1DEA0000000000000000301, ); };
+/* End PBXProject section */
+
+/* Begin PBXTargetDependency section */
+		A1DEA0000000000000000208 = { isa = PBXTargetDependency; target = A1DEA0000000000000000101; targetProxy = A1DEA0000000000000000209; };
+		A1DEA0000000000000000308 = { isa = PBXTargetDependency; target = A1DEA0000000000000000101; targetProxy = A1DEA0000000000000000309; };
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A1DEA0000000000000000005 = { isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; ENABLE_USER_SCRIPT_SANDBOXING = YES; GCC_OPTIMIZATION_LEVEL = 0; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 26.0; LOCALIZATION_PREFERS_STRING_CATALOGS = YES; MARKETING_VERSION = 1.0; ONLY_ACTIVE_ARCH = YES; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1; }; name = Debug; };
+		A1DEA0000000000000000006 = { isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; ENABLE_USER_SCRIPT_SANDBOXING = YES; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 26.0; LOCALIZATION_PREFERS_STRING_CATALOGS = YES; MARKETING_VERSION = 1.0; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SWIFT_COMPILATION_MODE = wholemodule; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1; VALIDATE_PRODUCT = YES; }; name = Release; };
+		A1DEA000000000000000010A = { isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; ENABLE_PREVIEWS = YES; INFOPLIST_KEY_CFBundleDisplayName = Title; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity"; INFOPLIST_KEY_NSMicrophoneUsageDescription = "Title uses the microphone to turn what you say into a written idea. Audio is not saved."; INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Title turns your speech into text on your device."; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; LD_RUNPATH_SEARCH_PATHS = ( "$(inherited)", "@executable_path/Frameworks", ); PRODUCT_BUNDLE_IDENTIFIER = com.michaeldollosa.idearecorder; }; name = Debug; };
+		A1DEA000000000000000010B = { isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; ENABLE_PREVIEWS = YES; INFOPLIST_KEY_CFBundleDisplayName = Title; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity"; INFOPLIST_KEY_NSMicrophoneUsageDescription = "Title uses the microphone to turn what you say into a written idea. Audio is not saved."; INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Title turns your speech into text on your device."; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; LD_RUNPATH_SEARCH_PATHS = ( "$(inherited)", "@executable_path/Frameworks", ); PRODUCT_BUNDLE_IDENTIFIER = com.michaeldollosa.idearecorder; }; name = Release; };
+		A1DEA000000000000000020A = { isa = XCBuildConfiguration; buildSettings = { BUNDLE_LOADER = "$(TEST_HOST)"; PRODUCT_BUNDLE_IDENTIFIER = com.michaeldollosa.idearecorder.tests; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/IdeaRecorder.app/IdeaRecorder"; }; name = Debug; };
+		A1DEA000000000000000020B = { isa = XCBuildConfiguration; buildSettings = { BUNDLE_LOADER = "$(TEST_HOST)"; PRODUCT_BUNDLE_IDENTIFIER = com.michaeldollosa.idearecorder.tests; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/IdeaRecorder.app/IdeaRecorder"; }; name = Release; };
+		A1DEA000000000000000030A = { isa = XCBuildConfiguration; buildSettings = { PRODUCT_BUNDLE_IDENTIFIER = com.michaeldollosa.idearecorder.uitests; TEST_TARGET_NAME = IdeaRecorder; }; name = Debug; };
+		A1DEA000000000000000030B = { isa = XCBuildConfiguration; buildSettings = { PRODUCT_BUNDLE_IDENTIFIER = com.michaeldollosa.idearecorder.uitests; TEST_TARGET_NAME = IdeaRecorder; }; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1DEA0000000000000000004 = { isa = XCConfigurationList; buildConfigurations = ( A1DEA0000000000000000005, A1DEA0000000000000000006, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A1DEA0000000000000000107 = { isa = XCConfigurationList; buildConfigurations = ( A1DEA000000000000000010A, A1DEA000000000000000010B, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A1DEA0000000000000000207 = { isa = XCConfigurationList; buildConfigurations = ( A1DEA000000000000000020A, A1DEA000000000000000020B, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A1DEA0000000000000000307 = { isa = XCConfigurationList; buildConfigurations = ( A1DEA000000000000000030A, A1DEA000000000000000030B, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = A1DEA0000000000000000001;
+}

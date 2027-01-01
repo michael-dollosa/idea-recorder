@@ -1,0 +1,73 @@
+import SwiftData
+import SwiftUI
+
+struct RootView: View {
+    @Environment(AppRouter.self) private var router
+    @Environment(IdeaProcessor.self) private var processor
+    @Environment(ReminderScheduler.self) private var reminders
+    @Environment(\.modelContext) private var context
+    @Environment(\.scenePhase) private var scenePhase
+
+    var body: some View {
+        @Bindable var router = router
+        TabView(selection: $router.tab) {
+            Tab("Dashboard", systemImage: "square.grid.2x2", value: AppTab.dashboard) {
+                DashboardView()
+            }
+            Tab("Ideas", systemImage: "lightbulb", value: AppTab.ideas) {
+                IdeasView()
+            }
+            Tab("Reminders", systemImage: "bell", value: AppTab.reminders) {
+                RemindersView()
+            }
+        }
+        .tabViewBottomAccessory { CaptureBar() }
+        .tabBarMinimizeBehavior(.onScrollDown)
+        .sheet(item: $router.capture) { CaptureView(mode: $0) }
+        .onChange(of: scenePhase, initial: true) {
+            guard scenePhase == .active else { return }
+            Task { await processor.processPending(in: context) }
+            Task { await reminders.refreshStatus() }
+        }
+        .onChange(of: router.ideaToOpen, initial: true) { openRequestedIdea() }
+    }
+
+    private func openRequestedIdea() {
+        guard let id = router.ideaToOpen else { return }
+        router.ideaToOpen = nil
+        let match = FetchDescriptor<Idea>(predicate: #Predicate { $0.id == id })
+        if let idea = try? context.fetch(match).first { router.show(idea) }
+    }
+}
+
+/// Always within reach above the tab bar: tap to type, or tap the mic to talk.
+private struct CaptureBar: View {
+    @Environment(AppRouter.self) private var router
+
+    var body: some View {
+        HStack(spacing: 0) {
+            Button {
+                router.capture = .text
+            } label: {
+                Label("New Idea", systemImage: "square.and.pencil")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                    .padding(.leading)
+                    .contentShape(.rect)
+            }
+            .accessibilityIdentifier("newIdea")
+
+            Button {
+                router.capture = .voice
+            } label: {
+                Image(systemName: "mic.fill")
+                    .frame(minWidth: 44, maxHeight: .infinity)
+                    .padding(.horizontal, 8)
+                    .contentShape(.rect)
+            }
+            .foregroundStyle(.tint)
+            .accessibilityLabel("Record Idea")
+        }
+        .buttonStyle(.plain)
+        .lineLimit(1)
+    }
+}
