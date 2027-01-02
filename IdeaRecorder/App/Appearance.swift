@@ -115,6 +115,21 @@ private struct WindowStyle: UIViewRepresentable {
     func updateUIView(_ view: Probe, context: Context) { view.style = style }
 }
 
+/// The checkmark at the top of an editor. The toolbar always draws it white, which is
+/// hard to see on the light colors used in Dark Mode, so its color is set on the label.
+struct ToolbarSaveButton: View {
+    let action: () -> Void
+    @Environment(\.isEnabled) private var isEnabled
+
+    var body: some View {
+        Button(role: .confirm, action: action) {
+            Label("Save", systemImage: "checkmark")
+                .foregroundStyle(isEnabled ? Color(.systemBackground) : Color(.secondaryLabel))
+        }
+        .buttonStyle(.glassProminent)
+    }
+}
+
 private struct ProminentAction: ViewModifier {
     @Environment(\.isEnabled) private var isEnabled
 

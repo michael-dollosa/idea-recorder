@@ -38,7 +38,8 @@ final class IdeaFlowTests: XCTestCase {
         capture("1-dashboard")
         app.swipeUp()
         capture("2-dashboard-charts")
-        app.swipeDown() // Scrolling down shrinks the tab bar; this brings it back.
+        // Scrolling down shrinks the tab bar, and it comes back at the top.
+        for _ in 0..<5 where !app.tabBars.buttons["Ideas"].exists { app.swipeDown() }
 
         app.tabBars.buttons["Ideas"].tap()
         XCTAssertTrue(app.staticTexts["Ideas"].firstMatch.waitForExistence(timeout: 5))

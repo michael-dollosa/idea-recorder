@@ -218,7 +218,7 @@ private struct IdeaEditor: View {
                     Button("Cancel", systemImage: "xmark", role: .cancel) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save", systemImage: "checkmark", role: .confirm) {
+                    ToolbarSaveButton {
                         idea.title = title.trimmed
                         idea.summary = summary.trimmed
                         idea.category = category

@@ -125,7 +125,7 @@ struct ReminderEditor: View {
                     Button("Cancel", systemImage: "xmark", role: .cancel) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save", systemImage: "checkmark", role: .confirm) { save() }
+                    ToolbarSaveButton(action: save)
                         .disabled(title.trimmed.isEmpty)
                         .accessibilityIdentifier("saveReminder")
                 }
