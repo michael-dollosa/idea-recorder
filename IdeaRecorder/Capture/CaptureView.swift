@@ -41,24 +41,10 @@ struct CaptureView: View {
                 }
                 .accessibilityLabel("Idea")
                 .accessibilityIdentifier("ideaText")
-                .safeAreaInset(edge: .bottom) { voiceControls }
+                .safeAreaInset(edge: .bottom) { controls }
+                .scrollDismissesKeyboard(.interactively)
                 .navigationTitle("New Idea")
                 .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button("Cancel", systemImage: "xmark", role: .cancel) {
-                            if hasText { confirmsDiscard = true } else { dismiss() }
-                        }
-                        .confirmationDialog("Discard this idea?", isPresented: $confirmsDiscard, titleVisibility: .visible) {
-                            Button("Discard Idea", role: .destructive) { dismiss() }
-                        }
-                    }
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button("Save", systemImage: "checkmark", role: .confirm) { save() }
-                            .disabled(!hasText || isSaving)
-                            .accessibilityIdentifier("saveIdea")
-                    }
-                }
         }
         .interactiveDismissDisabled(hasText || recorder.isActive)
         .onChange(of: recorder.transcript) { _, spoken in
@@ -76,7 +62,8 @@ struct CaptureView: View {
         }
     }
 
-    private var voiceControls: some View {
+    /// Kept at the bottom, above the keyboard, so every action is within reach of a thumb.
+    private var controls: some View {
         VStack(spacing: 12) {
             if let message = recorder.failureMessage {
                 Text(message)
@@ -90,24 +77,63 @@ struct CaptureView: View {
                     .font(.footnote)
                 }
             }
-            switch recorder.phase {
-            case .idle:
-                Button("Record", systemImage: "mic.fill", action: startRecording)
-                    .buttonStyle(.glassProminent)
-            case .preparing:
-                ProgressView("Getting ready…")
-            case .recording:
-                LevelMeter(level: recorder.level)
-                Button("Stop", systemImage: "stop.fill") { Task { await recorder.stop() } }
-                    .buttonStyle(.glassProminent)
-                    .tint(.red)
-            case .finishing:
-                ProgressView("Finishing…")
+            if recorder.phase == .recording { LevelMeter(level: recorder.level) }
+            GlassEffectContainer {
+                HStack {
+                    cancelButton
+                    Spacer()
+                    voiceButton
+                    Spacer()
+                    saveButton
+                }
             }
+            .controlSize(.large)
+            .lineLimit(1)
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         }
-        .controlSize(.large)
         .frame(maxWidth: .infinity)
         .padding()
+    }
+
+    private var cancelButton: some View {
+        Button("Cancel", systemImage: "xmark", role: .cancel) {
+            if hasText { confirmsDiscard = true } else { dismiss() }
+        }
+        .labelStyle(.iconOnly)
+        .buttonStyle(.glass)
+        .buttonBorderShape(.circle)
+        .disabled(isSaving)
+        .accessibilityIdentifier("cancelIdea")
+        .confirmationDialog("Discard this idea?", isPresented: $confirmsDiscard, titleVisibility: .visible) {
+            Button("Discard Idea", role: .destructive) { dismiss() }
+        }
+    }
+
+    /// The only prominent button, because saving is what people come here to do.
+    private var saveButton: some View {
+        Button("Save", systemImage: "checkmark", role: .confirm) { save() }
+            .labelStyle(.iconOnly)
+            .buttonStyle(.glassProminent)
+            .buttonBorderShape(.circle)
+            .disabled(!hasText || isSaving)
+            .accessibilityIdentifier("saveIdea")
+    }
+
+    @ViewBuilder private var voiceButton: some View {
+        switch recorder.phase {
+        case .idle:
+            Button("Record", systemImage: "mic.fill", action: startRecording)
+                .buttonStyle(.glass)
+                .disabled(isSaving)
+        case .preparing:
+            ProgressView("Getting ready…")
+        case .recording:
+            Button("Stop", systemImage: "stop.fill") { Task { await recorder.stop() } }
+                .buttonStyle(.glass)
+                .tint(.red)
+        case .finishing:
+            ProgressView("Finishing…")
+        }
     }
 
     private func startRecording() {

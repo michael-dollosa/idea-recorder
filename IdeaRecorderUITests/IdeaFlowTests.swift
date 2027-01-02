@@ -48,7 +48,23 @@ final class IdeaFlowTests: XCTestCase {
         editor.tap()
         editor.typeText("um a walking club at lunch, remind me tomorrow to invite people")
         capture("3-capture")
-        app.buttons["saveIdea"].tap()
+
+        // Both actions sit at the bottom, clear of the keyboard.
+        let save = app.buttons["saveIdea"], cancel = app.buttons["cancelIdea"]
+        XCTAssertTrue(save.isHittable && cancel.isHittable)
+        XCTAssertGreaterThan(save.frame.minY, app.frame.height * 0.4)
+        XCTAssertEqual(save.frame.midY, cancel.frame.midY, accuracy: 2)
+        if app.keyboards.firstMatch.exists {
+            XCTAssertLessThanOrEqual(save.frame.maxY, app.keyboards.firstMatch.frame.minY)
+        }
+
+        // Cancelling with text asks first, so a stray tap can't lose the idea.
+        cancel.tap()
+        XCTAssertTrue(app.buttons["Discard Idea"].waitForExistence(timeout: 5))
+        capture("3b-discard")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.15)).tap()
+        XCTAssertTrue(app.buttons["Discard Idea"].waitForNonExistence(timeout: 5))
+        save.tap()
 
         XCTAssertTrue(app.staticTexts["Lunch walk club"].waitForExistence(timeout: 10))
         capture("4-idea")
