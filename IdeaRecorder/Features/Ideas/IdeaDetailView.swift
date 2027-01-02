@@ -55,7 +55,7 @@ private struct IdeaDetailContent: View {
                         idea.isPinned.toggle()
                     }
                     if processor.availability == .available {
-                        Button("Organize Again", systemImage: "sparkles") { confirmsOrganize = true }
+                        Button("Organize Again", systemImage: "list.bullet.indent") { confirmsOrganize = true }
                             .disabled(isProcessing)
                     }
                     Divider()
@@ -100,7 +100,7 @@ private struct IdeaDetailContent: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Apple Intelligence couldn’t organize this idea. Your words are saved below.")
                         .foregroundStyle(.secondary)
-                    Button("Try Again") { Task { await processor.process(idea) } }
+                    Button("Try Again") { Task { await processor.process(idea) } }.listAction()
                 }
             }
             LabeledContent("Category", value: String(localized: idea.category.title))
@@ -130,6 +130,7 @@ private struct IdeaDetailContent: View {
                     clearSuggestion()
                     Task { await reminders.add(title: title, date: date, to: idea) }
                 }
+                .listAction()
                 Button("Dismiss", role: .cancel, action: clearSuggestion)
             }
         }
@@ -159,7 +160,7 @@ private struct IdeaDetailContent: View {
     private var reminderSection: some View {
         Section("Reminders") {
             ForEach(idea.reminders.sorted { $0.dueDate < $1.dueDate }) { ReminderRow(reminder: $0, showsIdea: false) }
-            Button("New Reminder", systemImage: "plus") { addsReminder = true }
+            Button("New Reminder", systemImage: "plus") { addsReminder = true }.listAction()
         }
     }
 

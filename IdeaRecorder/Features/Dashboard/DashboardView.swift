@@ -20,7 +20,7 @@ struct DashboardView: View {
                         Text("Type or say your first idea. It’s organized for you, and patterns across your ideas show up here.")
                     } actions: {
                         Button("Record an Idea") { router.capture = .voice }
-                            .buttonStyle(.glassProminent)
+                            .prominentAction()
                     }
                 } else {
                     content(IdeaStats(ideas: ideas))
@@ -41,7 +41,7 @@ struct DashboardView: View {
                 Section("Up Next") {
                     ForEach(upcoming.prefix(3)) { ReminderRow(reminder: $0) }
                     if upcoming.count > 3 {
-                        Button("Show All Reminders") { router.tab = .reminders }
+                        Button("Show All Reminders") { router.tab = .reminders }.listAction()
                     }
                 }
             }
@@ -124,10 +124,11 @@ private struct InsightSection: View {
                 Button("Refresh Insight", systemImage: "arrow.clockwise") {
                     Task { await processor.refreshInsight(for: ideas, force: true) }
                 }
+                .listAction()
                 .disabled(processor.isGeneratingInsight)
             }
         } header: {
-            Label("Insight", systemImage: "sparkles")
+            Label("Insight", systemImage: "eye")
         } footer: {
             if processor.insight != nil {
                 Text("Written by Apple Intelligence from your recent ideas. It can make mistakes.")
@@ -228,7 +229,7 @@ struct IntelligenceNotice: View {
                 Label {
                     Text(message)
                 } icon: {
-                    Image(systemName: "sparkles")
+                    Image(systemName: "info.circle")
                 }
                 .font(.subheadline)
             }

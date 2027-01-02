@@ -11,15 +11,25 @@ struct RootView: View {
     var body: some View {
         @Bindable var router = router
         TabView(selection: $router.tab) {
-            Tab("Dashboard", systemImage: "square.grid.2x2", value: AppTab.dashboard) {
+            // Icons only. The names are still there for VoiceOver.
+            Tab(value: AppTab.dashboard) {
                 DashboardView()
+            } label: {
+                Image(.tabDashboard).accessibilityLabel("Dashboard")
             }
-            Tab("Ideas", systemImage: "lightbulb", value: AppTab.ideas) {
+            .accessibilityLabel("Dashboard")
+            Tab(value: AppTab.ideas) {
                 IdeasView()
+            } label: {
+                Image(.tabIdeas).accessibilityLabel("Ideas")
             }
-            Tab("Reminders", systemImage: "bell", value: AppTab.reminders) {
+            .accessibilityLabel("Ideas")
+            Tab(value: AppTab.reminders) {
                 RemindersView()
+            } label: {
+                Image(.tabReminders).accessibilityLabel("Reminders")
             }
+            .accessibilityLabel("Reminders")
         }
         .tabViewBottomAccessory { CaptureBar() }
         .tabBarMinimizeBehavior(.onScrollDown)
@@ -65,7 +75,6 @@ private struct CaptureBar: View {
                     .padding(.horizontal, 8)
                     .contentShape(.rect)
             }
-            .foregroundStyle(.tint)
             .accessibilityLabel("Record Idea")
             .accessibilityShowsLargeContentViewer { Label("Record Idea", systemImage: "mic.fill") }
         }

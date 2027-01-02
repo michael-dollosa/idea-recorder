@@ -65,7 +65,7 @@ struct IdeasView: View {
                     Button(idea.isPinned ? "Unpin" : "Pin", systemImage: idea.isPinned ? "pin.slash" : "pin") {
                         idea.isPinned.toggle()
                     }
-                    .tint(.orange)
+                    .tint(.gray)
                 }
                 .swipeActions(edge: .trailing) {
                     Button("Delete", systemImage: "trash") { ideaToDelete = idea }
@@ -101,7 +101,7 @@ private struct IdeaRow: View {
                 }
                 HStack(spacing: 12) {
                     if processor.isProcessing(idea) {
-                        Label("Organizing…", systemImage: "sparkles")
+                        Label("Organizing…", systemImage: "list.bullet.indent")
                     } else {
                         Label(String(localized: idea.category.title), systemImage: idea.category.symbol)
                     }

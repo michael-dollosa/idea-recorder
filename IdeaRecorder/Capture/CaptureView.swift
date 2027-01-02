@@ -74,7 +74,7 @@ struct CaptureView: View {
                     Button("Open Settings") {
                         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                     }
-                    .font(.footnote)
+                    .font(.footnote.weight(.semibold))
                 }
             }
             if recorder.phase == .recording { LevelMeter(level: recorder.level) }
@@ -113,7 +113,7 @@ struct CaptureView: View {
     private var saveButton: some View {
         Button("Save", systemImage: "checkmark", role: .confirm) { save() }
             .labelStyle(.iconOnly)
-            .buttonStyle(.glassProminent)
+            .prominentAction()
             .buttonBorderShape(.circle)
             .disabled(!hasText || isSaving)
             .accessibilityIdentifier("saveIdea")
@@ -130,7 +130,6 @@ struct CaptureView: View {
         case .recording:
             Button("Stop", systemImage: "stop.fill") { Task { await recorder.stop() } }
                 .buttonStyle(.glass)
-                .tint(.red)
         case .finishing:
             ProgressView("Finishing…")
         }
@@ -175,7 +174,6 @@ private struct LevelMeter: View {
                     .frame(width: 4, height: 6 + 26 * weights[i] * CGFloat(level))
             }
         }
-        .foregroundStyle(.red)
         .frame(height: 32)
         .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: level)
         .accessibilityElement()

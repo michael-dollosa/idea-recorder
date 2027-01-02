@@ -102,6 +102,27 @@ final class IdeaFlowTests: XCTestCase {
         XCTAssertLessThan(averageBrightness(of: app.screenshot().image), 0.4, "Dark Mode isn't on")
     }
 
+    /// Buttons filled with the accent color turn white in Dark Mode, so their symbols must turn dark.
+    @MainActor
+    func testEditorsInDarkMode() {
+        app.launchArguments.append("-dark")
+        app.launch()
+        XCTAssertTrue(app.buttons["newIdea"].waitForExistence(timeout: 15))
+        capture("9-dark-dashboard")
+        app.buttons["newIdea"].tap()
+        let editor = app.textViews["ideaText"]
+        XCTAssertTrue(editor.waitForExistence(timeout: 5))
+        editor.tap()
+        editor.typeText("lunch walks")
+        capture("10-dark-capture")
+        app.buttons["saveIdea"].tap()
+        XCTAssertTrue(app.staticTexts["Lunch walk club"].waitForExistence(timeout: 10))
+        capture("11-dark-idea")
+        app.buttons["Edit"].firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["Edit Idea"].waitForExistence(timeout: 5))
+        capture("12-dark-edit")
+    }
+
     /// The real app, with no sample content and the real Apple Intelligence check.
     @MainActor
     func testFirstLaunchIsEmptyAndWorks() {

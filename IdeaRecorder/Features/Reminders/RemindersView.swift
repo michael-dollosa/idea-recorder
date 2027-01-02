@@ -18,6 +18,7 @@ struct RemindersView: View {
                             Button("Open Settings") {
                                 if let url = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(url) }
                             }
+                            .listAction()
                         }
                     }
                     section("Overdue", open.filter { $0.dueDate <= timeline.date })
@@ -84,7 +85,8 @@ struct ReminderRow: View {
                     Text(reminder.dueDate, format: .dateTime.weekday().month().day().hour().minute())
                 }
                 .font(.subheadline)
-                .foregroundStyle(isOverdue ? AnyShapeStyle(.red) : AnyShapeStyle(.secondary))
+                .fontWeight(isOverdue ? .semibold : .regular)
+                .foregroundStyle(isOverdue ? .primary : .secondary)
             }
         }
     }
