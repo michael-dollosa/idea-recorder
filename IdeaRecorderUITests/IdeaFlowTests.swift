@@ -21,14 +21,14 @@ final class IdeaFlowTests: XCTestCase {
 
     /// Scales the image down to one pixel and reads it: 0 is black, 1 is white.
     private func averageBrightness(of image: UIImage) -> CGFloat {
-        guard let source = image.cgImage else { return 1 }
-        var pixel: [UInt8] = [255]
-        let context = CGContext(data: &pixel, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 1,
-                                space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue)
-        context?.interpolationQuality = .medium
-        context?.draw(source, in: CGRect(x: 0, y: 0, width: 1, height: 1))
-        context?.flush()
-        return CGFloat(pixel[0]) / 255
+        guard let source = image.cgImage,
+              let context = CGContext(data: nil, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 1,
+                                      space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue)
+        else { return 1 }
+        context.interpolationQuality = .medium
+        context.draw(source, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        guard let pixel = context.data?.load(as: UInt8.self) else { return 1 }
+        return CGFloat(pixel) / 255
     }
 
     @MainActor
