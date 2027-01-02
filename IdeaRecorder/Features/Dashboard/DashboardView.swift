@@ -7,7 +7,6 @@ struct DashboardView: View {
     @Query(filter: #Predicate<IdeaReminder> { !$0.isDone }, sort: \.dueDate) private var upcoming: [IdeaReminder]
     @Environment(AppRouter.self) private var router
     @Environment(IdeaProcessor.self) private var processor
-    @State private var showsSettings = false
 
     private var insightTrigger: [String] { ideas.filter { $0.status == .structured }.map { $0.title + $0.summary } }
 
@@ -28,10 +27,6 @@ struct DashboardView: View {
                 }
             }
             .navigationTitle("Dashboard")
-            .toolbar {
-                Button("Settings", systemImage: "gearshape") { showsSettings = true }
-            }
-            .sheet(isPresented: $showsSettings) { SettingsView() }
             .navigationDestination(for: Idea.self) { IdeaDetailView(idea: $0) }
         }
         .task(id: insightTrigger) { await processor.refreshInsight(for: ideas) }

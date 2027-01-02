@@ -2,7 +2,7 @@ import Observation
 
 import Foundation
 
-enum AppTab: Hashable { case dashboard, ideas, reminders }
+enum AppTab: Hashable { case dashboard, ideas, reminders, settings }
 
 /// How the capture sheet should open.
 enum CaptureMode: String, Identifiable {

@@ -125,26 +125,35 @@ final class IdeaFlowTests: XCTestCase {
     }
 
     @MainActor
-    func testSettingsChangeThemeAndColor() {
+    func testSettingsChangeNameThemeAndColor() {
         app.launch()
-        XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 15))
-        app.buttons["Settings"].tap()
+        let tab = app.tabBars.buttons["Settings"]
+        XCTAssertTrue(tab.waitForExistence(timeout: 15))
+        tab.tap()
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
+        let name = app.textFields["name"]
+        XCTAssertEqual(name.value as? String, "Dolee")
         XCTAssertTrue(app.buttons["Automatic"].isSelected)
-        XCTAssertTrue(app.buttons["Monochrome"].isSelected)
+        XCTAssertTrue(app.buttons["Radiant Earth"].isSelected)
 
         app.buttons["Light"].tap()
         capture("13-settings-light")
         XCTAssertGreaterThan(averageBrightness(of: app.screenshot().image), 0.6)
         app.buttons["Dark"].tap()
-        app.buttons["Blue"].tap()
-        XCTAssertTrue(app.buttons["Blue"].isSelected)
-        capture("14-settings-dark-blue")
+        capture("14-settings-dark")
         XCTAssertLessThan(averageBrightness(of: app.screenshot().image), 0.4)
 
-        app.buttons["closeSettings"].tap()
+        app.buttons["Blue"].tap()
+        XCTAssertTrue(app.buttons["Blue"].isSelected)
+
+        name.tap()
+        name.typeText(" B\n")
+        XCTAssertEqual(name.value as? String, "Dolee B")
+        app.tabBars.buttons["Dashboard"].tap()
         XCTAssertTrue(app.navigationBars["Dashboard"].waitForExistence(timeout: 5))
         capture("15-dashboard-dark-blue")
+        app.tabBars.buttons["Settings"].tap()
+        XCTAssertEqual(app.textFields["name"].value as? String, "Dolee B")
     }
 
     /// The real app, with no sample content and the real Apple Intelligence check.

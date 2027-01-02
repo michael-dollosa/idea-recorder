@@ -30,6 +30,12 @@ struct RootView: View {
                 Image(.tabReminders).accessibilityLabel("Reminders")
             }
             .accessibilityLabel("Reminders")
+            Tab(value: AppTab.settings) {
+                SettingsView()
+            } label: {
+                Image(.tabSettings).accessibilityLabel("Settings")
+            }
+            .accessibilityLabel("Settings")
         }
         .tabViewBottomAccessory { CaptureBar() }
         .tabBarMinimizeBehavior(.onScrollDown)

@@ -1,14 +1,34 @@
 import SwiftUI
 
-/// Changes apply right away, so there's only a button to close the page.
+/// What the app knows about the person using it.
+enum Profile {
+    static let nameKey = "name"
+    /// Temporary, until onboarding asks for the name and saves it under `nameKey`.
+    static let defaultName = "Dolee"
+}
+
+/// Changes are saved and applied right away.
 struct SettingsView: View {
-    @Environment(\.dismiss) private var dismiss
+    @AppStorage(Profile.nameKey) private var name = Profile.defaultName
     @AppStorage(AppTheme.key) private var theme = AppTheme.automatic
-    @AppStorage(AppColor.key) private var color = AppColor.monochrome
+    @AppStorage(AppColor.key) private var color = AppColor.standard
+    @FocusState private var isEditingName: Bool
 
     var body: some View {
         NavigationStack {
             Form {
+                Section("Name") {
+                    TextField("Your name", text: $name)
+                        .textContentType(.name)
+                        .textInputAutocapitalization(.words)
+                        .autocorrectionDisabled()
+                        .submitLabel(.done)
+                        .focused($isEditingName)
+                        .onSubmit { isEditingName = false }
+                        .accessibilityLabel("Name")
+                        .accessibilityIdentifier("name")
+                }
+
                 Section {
                     Picker("Theme", selection: $theme) {
                         ForEach(AppTheme.allCases) { Text($0.title).tag($0) }
@@ -34,15 +54,8 @@ struct SettingsView: View {
                 }
                 .pickerStyle(.inline)
             }
+            .scrollDismissesKeyboard(.interactively)
             .navigationTitle("Settings")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .close) { dismiss() }
-                        .accessibilityIdentifier("closeSettings")
-                }
-            }
         }
-        .tint(color.color)
     }
 }

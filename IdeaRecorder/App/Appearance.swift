@@ -24,19 +24,21 @@ enum AppTheme: String, CaseIterable, Identifiable {
     }
 }
 
-/// The app's main color. Monochrome unless the person picks another.
+/// The app's main color. Radiant Earth unless the person picks another.
 ///
 /// Each color is dark in light mode and light in Dark Mode, so content drawn on top
 /// of it can always use the system background color. `AppearanceTests` checks that.
-/// Red is left out because it marks deleting.
+/// Plain red is left out because it marks deleting.
 enum AppColor: String, CaseIterable, Identifiable {
     static let key = "mainColor"
-    case monochrome, blue, teal, green, orange, pink
+    static let standard = AppColor.radiantEarth
+    case radiantEarth, monochrome, blue, teal, green, orange, pink
 
     var id: String { rawValue }
 
     var title: LocalizedStringResource {
         switch self {
+        case .radiantEarth: "Radiant Earth"
         case .monochrome: "Monochrome"
         case .blue: "Blue"
         case .teal: "Teal"
@@ -48,6 +50,7 @@ enum AppColor: String, CaseIterable, Identifiable {
 
     var uiColor: UIColor {
         let (light, dark) = switch self {
+        case .radiantEarth: (0xB94335, 0xE87B69)
         case .monochrome: (0x000000, 0xFFFFFF)
         case .blue: (0x0059C7, 0x6CB0FF)
         case .teal: (0x006D77, 0x5CCFD6)
@@ -81,7 +84,7 @@ extension View {
 
 private struct AppAppearance: ViewModifier {
     @AppStorage(AppTheme.key) private var theme = AppTheme.automatic
-    @AppStorage(AppColor.key) private var color = AppColor.monochrome
+    @AppStorage(AppColor.key) private var color = AppColor.standard
 
     func body(content: Content) -> some View {
         content
@@ -90,8 +93,8 @@ private struct AppAppearance: ViewModifier {
     }
 }
 
-/// Sets the theme on the window. `preferredColorScheme` leaves an open sheet on the
-/// old theme when it goes back to automatic, and Settings is a sheet.
+/// Sets the theme on the window, so everything in it changes at once, sheets included.
+/// `preferredColorScheme` can leave a sheet on the old theme when it goes back to automatic.
 private struct WindowStyle: UIViewRepresentable {
     var style: UIUserInterfaceStyle
 
