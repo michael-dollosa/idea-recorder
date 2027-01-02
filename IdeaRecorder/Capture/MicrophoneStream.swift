@@ -5,6 +5,8 @@ enum VoiceError: LocalizedError {
     case microphoneDenied
     case noMicrophone
     case languageUnavailable
+    /// The language is supported, but this device has no speech model for it.
+    case transcriptionUnavailable
 
     var errorDescription: String? {
         switch self {
@@ -14,6 +16,8 @@ enum VoiceError: LocalizedError {
             String(localized: "No microphone is available right now.")
         case .languageUnavailable:
             String(localized: "Voice recording isn’t available in your language yet. You can still type your idea.")
+        case .transcriptionUnavailable:
+            String(localized: "Voice recording isn’t available on this device right now. You can still type your idea.")
         }
     }
 }

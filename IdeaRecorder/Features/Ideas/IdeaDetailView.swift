@@ -103,9 +103,7 @@ private struct IdeaDetailContent: View {
                     Button("Try Again") { Task { await processor.process(idea) } }
                 }
             }
-            LabeledContent("Category") {
-                Label(String(localized: idea.category.title), systemImage: idea.category.symbol)
-            }
+            LabeledContent("Category", value: String(localized: idea.category.title))
             LabeledContent("Recorded") {
                 Text(idea.createdAt, format: .dateTime.month().day().hour().minute())
             }

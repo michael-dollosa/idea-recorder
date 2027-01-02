@@ -42,7 +42,7 @@ final class VoiceRecorder {
                 try await request.downloadAndInstall()
             }
             guard let format = await SpeechAnalyzer.bestAvailableAudioFormat(compatibleWith: [transcriber.module])
-            else { throw VoiceError.languageUnavailable }
+            else { throw VoiceError.transcriptionUnavailable }
             let analyzer = SpeechAnalyzer(modules: [transcriber.module])
             try await analyzer.prepareToAnalyze(in: format)
             guard current == attempt else { return }
