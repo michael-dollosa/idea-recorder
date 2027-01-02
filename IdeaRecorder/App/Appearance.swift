@@ -26,37 +26,42 @@ enum AppTheme: String, CaseIterable, Identifiable {
 
 /// The app's main color. Radiant Earth unless the person picks another.
 ///
-/// Each color is dark in light mode and light in Dark Mode, so content drawn on top
-/// of it can always use the system background color. `AppearanceTests` checks that.
-/// Plain red is left out because it marks deleting.
+/// The named colors are WGSN and Coloro Colours of the Year. Coloro doesn't publish
+/// screen values, so the shades are sampled from swatches. Each has two versions, dark
+/// for light mode and light for Dark Mode, so content drawn on top can always use the
+/// system background color. One of the two is the color itself (marked `*`), and the
+/// other is adjusted to stay readable. `AppearanceTests` checks the contrast.
 enum AppColor: String, CaseIterable, Identifiable {
-    static let key = "mainColor"
+    /// Not the earlier `mainColor` key, so choices saved while the colors were still
+    /// being designed don't hide the default.
+    static let key = "mainColorName"
     static let standard = AppColor.radiantEarth
-    case radiantEarth, monochrome, blue, teal, green, orange, pink
+
+    case radiantEarth, luminousBlue, transformativeTeal, apricotCrush, orchidFlower, neoMint, monochrome
 
     var id: String { rawValue }
 
     var title: LocalizedStringResource {
         switch self {
         case .radiantEarth: "Radiant Earth"
+        case .luminousBlue: "Luminous Blue"
+        case .transformativeTeal: "Transformative Teal"
+        case .apricotCrush: "Apricot Crush"
+        case .orchidFlower: "Orchid Flower"
+        case .neoMint: "Neo Mint"
         case .monochrome: "Monochrome"
-        case .blue: "Blue"
-        case .teal: "Teal"
-        case .green: "Green"
-        case .orange: "Orange"
-        case .pink: "Pink"
         }
     }
 
     var uiColor: UIColor {
         let (light, dark) = switch self {
-        case .radiantEarth: (0xB94335, 0xE87B69)
+        case .radiantEarth: (0xB94335, 0xE87B69) // 2028, Coloro 017-42-31, * light
+        case .luminousBlue: (0x183F8F, 0x7FA3F5) // 2027, Coloro 125-28-38, * light
+        case .transformativeTeal: (0x316263, 0x6FB7B8) // 2026, Coloro 092-37-14, * light
+        case .apricotCrush: (0xA14E25, 0xE99460) // 2024, Coloro 024-65-27, * dark
+        case .orchidFlower: (0xA0346C, 0xEC86B4) // 2022, Coloro 150-38-31, * light
+        case .neoMint: (0x396C3B, 0xA7DCA2) // 2020, Coloro 065-80-23, * dark
         case .monochrome: (0x000000, 0xFFFFFF)
-        case .blue: (0x0059C7, 0x6CB0FF)
-        case .teal: (0x006D77, 0x5CCFD6)
-        case .green: (0x1E7335, 0x6BD685)
-        case .orange: (0xA84600, 0xFFAD5C)
-        case .pink: (0xB8245F, 0xFF8FB8)
         }
         return UIColor { UIColor(hex: $0.userInterfaceStyle == .dark ? dark : light) }
     }

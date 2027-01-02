@@ -143,8 +143,8 @@ final class IdeaFlowTests: XCTestCase {
         capture("14-settings-dark")
         XCTAssertLessThan(averageBrightness(of: app.screenshot().image), 0.4)
 
-        app.buttons["Blue"].tap()
-        XCTAssertTrue(app.buttons["Blue"].isSelected)
+        app.buttons["Luminous Blue"].tap()
+        XCTAssertTrue(app.buttons["Luminous Blue"].isSelected)
 
         name.tap()
         name.typeText(" B\n")
