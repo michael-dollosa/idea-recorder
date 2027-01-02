@@ -28,7 +28,7 @@ struct RemindersView: View {
             }
             .overlay {
                 if all.isEmpty {
-                    ContentUnavailableView("No Reminders", systemImage: "bell",
+                    ContentUnavailableView("No Reminders", systemImage: "alarm",
                                            description: Text("Open an idea to set a reminder for it."))
                 }
             }
