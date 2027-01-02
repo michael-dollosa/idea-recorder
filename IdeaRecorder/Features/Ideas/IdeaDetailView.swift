@@ -60,6 +60,7 @@ private struct IdeaDetailContent: View {
                     }
                     Divider()
                     Button("Delete Idea", systemImage: "trash", role: .destructive) { confirmsDelete = true }
+                        .tint(.red) // Menus draw icons in the main color, even for deleting.
                 }
             }
         }
