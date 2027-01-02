@@ -6,13 +6,13 @@ import UserNotifications
 struct IdeaRecorderApp: App {
     private let container: ModelContainer
     private let notificationRouter: NotificationRouter
+    private let defaults: UserDefaults
     @State private var processor: IdeaProcessor
     @State private var reminders = ReminderScheduler()
     @State private var router = AppRouter.shared
 
     init() {
         let intelligence: any IdeaIntelligence
-        let defaults: UserDefaults
         do {
             #if DEBUG
             if SampleData.isRequested {
@@ -45,9 +45,8 @@ struct IdeaRecorderApp: App {
                 .environment(processor)
                 .environment(reminders)
                 .environment(router)
-                #if DEBUG
-                .preferredColorScheme(SampleData.isDarkRequested ? .dark : nil)
-                #endif
+                .appAppearance()
+                .defaultAppStorage(defaults)
         }
         .modelContainer(container)
     }

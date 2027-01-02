@@ -123,6 +123,29 @@ final class IdeaFlowTests: XCTestCase {
         capture("12-dark-edit")
     }
 
+    @MainActor
+    func testSettingsChangeThemeAndColor() {
+        app.launch()
+        XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 15))
+        app.buttons["Settings"].tap()
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Automatic"].isSelected)
+        XCTAssertTrue(app.buttons["Monochrome"].isSelected)
+
+        app.buttons["Light"].tap()
+        capture("13-settings-light")
+        XCTAssertGreaterThan(averageBrightness(of: app.screenshot().image), 0.6)
+        app.buttons["Dark"].tap()
+        app.buttons["Blue"].tap()
+        XCTAssertTrue(app.buttons["Blue"].isSelected)
+        capture("14-settings-dark-blue")
+        XCTAssertLessThan(averageBrightness(of: app.screenshot().image), 0.4)
+
+        app.buttons["closeSettings"].tap()
+        XCTAssertTrue(app.navigationBars["Dashboard"].waitForExistence(timeout: 5))
+        capture("15-dashboard-dark-blue")
+    }
+
     /// The real app, with no sample content and the real Apple Intelligence check.
     @MainActor
     func testFirstLaunchIsEmptyAndWorks() {

@@ -7,13 +7,14 @@ import SwiftData
 enum SampleData {
     static var isRequested: Bool { ProcessInfo.processInfo.arguments.contains("-sample-data") }
 
-    /// `-dark` shows Dark Mode whatever the simulator is set to.
-    static var isDarkRequested: Bool { ProcessInfo.processInfo.arguments.contains("-dark") }
-
+    /// Fresh settings on every launch. `-dark` starts with the dark theme chosen.
     static func defaults() -> UserDefaults {
         let name = "sample-data"
         let defaults = UserDefaults(suiteName: name) ?? .standard
         defaults.removePersistentDomain(forName: name)
+        if ProcessInfo.processInfo.arguments.contains("-dark") {
+            defaults.set(AppTheme.dark.rawValue, forKey: AppTheme.key)
+        }
         return defaults
     }
 

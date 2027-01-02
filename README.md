@@ -26,6 +26,6 @@ arguments (debug builds only).
 | `Intelligence` | Apple's on-device model, and the queue that runs ideas through it |
 | `Models` | What's stored (SwiftData) and the dashboard's numbers |
 | `Reminders` | Reminders and their notifications |
-| `Features` | The Dashboard, Ideas, and Reminders screens |
+| `Features` | The Dashboard, Ideas, Reminders, and Settings screens |
 
 Ideas stay on the iPhone. Audio is turned into text on the device and isn't saved.

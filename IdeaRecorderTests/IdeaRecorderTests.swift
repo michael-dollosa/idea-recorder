@@ -1,6 +1,7 @@
 import Foundation
 import SwiftData
 import Testing
+import UIKit
 @testable import IdeaRecorder
 
 struct IdeaStatsTests {
@@ -77,6 +78,25 @@ struct DraftTests {
         #expect(Idea.provisionalTitle(for: "Short one\nmore detail") == "Short one")
         #expect(Idea.provisionalTitle(for: "alpha beta gamma", limit: 12) == "alpha beta…")
         #expect(Idea.provisionalTitle(for: String(repeating: "字", count: 20), limit: 5) == "字字字字字…")
+    }
+}
+
+struct AppearanceTests {
+    private func luminance(_ color: UIColor) -> CGFloat {
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0
+        color.getRed(&r, green: &g, blue: &b, alpha: nil)
+        let parts = [r, g, b].map { $0 <= 0.04045 ? $0 / 12.92 : pow(($0 + 0.055) / 1.055, 2.4) }
+        return 0.2126 * parts[0] + 0.7152 * parts[1] + 0.0722 * parts[2]
+    }
+
+    /// 4.5 to 1 is the accessibility minimum for normal text.
+    @Test(arguments: AppColor.allCases, [UIUserInterfaceStyle.light, .dark])
+    func everyColorStandsOutFromTheBackground(color: AppColor, style: UIUserInterfaceStyle) {
+        let traits = UITraitCollection(userInterfaceStyle: style)
+        for background in [UIColor.systemBackground, .systemGroupedBackground, .secondarySystemGroupedBackground] {
+            let values = [color.uiColor, background].map { luminance($0.resolvedColor(with: traits)) }.sorted()
+            #expect((values[1] + 0.05) / (values[0] + 0.05) >= 4.5)
+        }
     }
 }
 

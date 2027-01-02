@@ -75,6 +75,7 @@ private struct CaptureBar: View {
                     .padding(.horizontal, 8)
                     .contentShape(.rect)
             }
+            .foregroundStyle(.tint)
             .accessibilityLabel("Record Idea")
             .accessibilityShowsLargeContentViewer { Label("Record Idea", systemImage: "mic.fill") }
         }

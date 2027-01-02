@@ -174,6 +174,7 @@ private struct LevelMeter: View {
                     .frame(width: 4, height: 6 + 26 * weights[i] * CGFloat(level))
             }
         }
+        .foregroundStyle(.tint)
         .frame(height: 32)
         .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: level)
         .accessibilityElement()
