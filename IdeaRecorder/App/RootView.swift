@@ -55,6 +55,7 @@ private struct CaptureBar: View {
                     .contentShape(.rect)
             }
             .accessibilityIdentifier("newIdea")
+            .accessibilityShowsLargeContentViewer()
 
             Button {
                 router.capture = .voice
@@ -66,8 +67,11 @@ private struct CaptureBar: View {
             }
             .foregroundStyle(.tint)
             .accessibilityLabel("Record Idea")
+            .accessibilityShowsLargeContentViewer { Label("Record Idea", systemImage: "mic.fill") }
         }
         .buttonStyle(.plain)
         .lineLimit(1)
+        // The bar has a fixed height, so text stops growing as it does in the tab bar.
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
     }
 }

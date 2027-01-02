@@ -7,6 +7,9 @@ import SwiftData
 enum SampleData {
     static var isRequested: Bool { ProcessInfo.processInfo.arguments.contains("-sample-data") }
 
+    /// `-dark` shows Dark Mode whatever the simulator is set to.
+    static var isDarkRequested: Bool { ProcessInfo.processInfo.arguments.contains("-dark") }
+
     static func defaults() -> UserDefaults {
         let name = "sample-data"
         let defaults = UserDefaults(suiteName: name) ?? .standard

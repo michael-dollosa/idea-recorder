@@ -19,6 +19,18 @@ final class IdeaFlowTests: XCTestCase {
         add(shot)
     }
 
+    /// Scales the image down to one pixel and reads it: 0 is black, 1 is white.
+    private func averageBrightness(of image: UIImage) -> CGFloat {
+        guard let source = image.cgImage else { return 1 }
+        var pixel: [UInt8] = [255]
+        let context = CGContext(data: &pixel, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 1,
+                                space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue)
+        context?.interpolationQuality = .medium
+        context?.draw(source, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        context?.flush()
+        return CGFloat(pixel[0]) / 255
+    }
+
     @MainActor
     func testCaptureOrganizeRemindAndDelete() {
         app.launch()
@@ -26,6 +38,7 @@ final class IdeaFlowTests: XCTestCase {
         capture("1-dashboard")
         app.swipeUp()
         capture("2-dashboard-charts")
+        app.swipeDown() // Scrolling down shrinks the tab bar; this brings it back.
 
         app.tabBars.buttons["Ideas"].tap()
         XCTAssertTrue(app.staticTexts["Ideas"].firstMatch.waitForExistence(timeout: 5))
@@ -66,11 +79,11 @@ final class IdeaFlowTests: XCTestCase {
     @MainActor
     func testLargeTextAndDarkMode() {
         app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
-        XCUIDevice.shared.appearance = .dark
+        app.launchArguments.append("-dark")
         app.launch()
         XCTAssertTrue(app.navigationBars["Dashboard"].waitForExistence(timeout: 15))
         capture("7-dashboard-large-text-dark")
-        XCUIDevice.shared.appearance = .light
+        XCTAssertLessThan(averageBrightness(of: app.screenshot().image), 0.4, "Dark Mode isn't on")
     }
 
     /// The real app, with no sample content and the real Apple Intelligence check.

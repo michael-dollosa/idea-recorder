@@ -45,6 +45,9 @@ struct IdeaRecorderApp: App {
                 .environment(processor)
                 .environment(reminders)
                 .environment(router)
+                #if DEBUG
+                .preferredColorScheme(SampleData.isDarkRequested ? .dark : nil)
+                #endif
         }
         .modelContainer(container)
     }

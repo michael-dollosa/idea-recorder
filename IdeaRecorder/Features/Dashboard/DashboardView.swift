@@ -17,7 +17,7 @@ struct DashboardView: View {
                     ContentUnavailableView {
                         Label("No Ideas Yet", systemImage: "lightbulb")
                     } description: {
-                        Text("Type or say your first idea. Title - Idea Recorder organizes it for you and shows what it learns here.")
+                        Text("Type or say your first idea. It’s organized for you, and patterns across your ideas show up here.")
                     } actions: {
                         Button("Record an Idea") { router.capture = .voice }
                             .buttonStyle(.glassProminent)
@@ -187,24 +187,33 @@ private struct ActivityChart: View {
     }
 }
 
+/// Bars with their name and count above them, so labels have room at any text size.
 private struct CategoryChart: View {
     let categories: [IdeaStats.CategoryCount]
-    @ScaledMetric private var rowHeight = 36
+    @ScaledMetric private var barHeight = 8
+
+    private var largest: Int { max(1, categories.map(\.count).max() ?? 1) }
 
     var body: some View {
-        Chart(categories) { item in
-            BarMark(x: .value("Ideas", item.count), y: .value("Category", String(localized: item.category.title)), height: .ratio(0.5))
-                .clipShape(.rect(bottomTrailingRadius: 4, topTrailingRadius: 4))
-                .foregroundStyle(.tint)
-                .annotation(position: .trailing) {
-                    Text(item.count, format: .number).font(.caption).foregroundStyle(.secondary)
+        VStack(spacing: 14) {
+            ForEach(categories) { item in
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Label(String(localized: item.category.title), systemImage: item.category.symbol)
+                        Spacer()
+                        Text(item.count, format: .number).foregroundStyle(.secondary).monospacedDigit()
+                    }
+                    .font(.subheadline)
+                    GeometryReader { space in
+                        Capsule()
+                            .fill(.tint)
+                            .frame(width: space.size.width * CGFloat(item.count) / CGFloat(largest))
+                    }
+                    .frame(height: barHeight)
                 }
+                .accessibilityElement(children: .combine)
+            }
         }
-        .chartXAxis(.hidden)
-        .chartYAxis {
-            AxisMarks(preset: .aligned) { AxisValueLabel().font(.subheadline) }
-        }
-        .frame(height: rowHeight * CGFloat(categories.count))
         .padding(.vertical, 4)
     }
 }
