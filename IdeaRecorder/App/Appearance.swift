@@ -26,8 +26,9 @@ enum AppTheme: String, CaseIterable, Identifiable {
 
 /// The app's main color. Radiant Earth unless the person picks another.
 ///
-/// The named colors are WGSN and Coloro Colours of the Year. Coloro doesn't publish
-/// screen values, so the shades are sampled from swatches. Each has two versions, dark
+/// The named colors are WGSN and Coloro Colours of the Year, plus Pop Pink, one of their
+/// Key Colours. Coloro doesn't publish screen values, so the shades are sampled from
+/// swatches, or for Pop Pink estimated from its code. Each has two versions, dark
 /// for light mode and light for Dark Mode, so content drawn on top can always use the
 /// system background color. One of the two is the color itself (marked `*`), and the
 /// other is adjusted to stay readable. `AppearanceTests` checks the contrast.
@@ -37,7 +38,7 @@ enum AppColor: String, CaseIterable, Identifiable {
     static let key = "mainColorName"
     static let standard = AppColor.radiantEarth
 
-    case radiantEarth, luminousBlue, transformativeTeal, apricotCrush, orchidFlower, neoMint, monochrome
+    case radiantEarth, luminousBlue, transformativeTeal, apricotCrush, popPink, neoMint, monochrome
 
     var id: String { rawValue }
 
@@ -47,7 +48,7 @@ enum AppColor: String, CaseIterable, Identifiable {
         case .luminousBlue: "Luminous Blue"
         case .transformativeTeal: "Transformative Teal"
         case .apricotCrush: "Apricot Crush"
-        case .orchidFlower: "Orchid Flower"
+        case .popPink: "Pop Pink"
         case .neoMint: "Neo Mint"
         case .monochrome: "Monochrome"
         }
@@ -59,7 +60,7 @@ enum AppColor: String, CaseIterable, Identifiable {
         case .luminousBlue: (0x183F8F, 0x7FA3F5) // 2027, Coloro 125-28-38, * light
         case .transformativeTeal: (0x316263, 0x6FB7B8) // 2026, Coloro 092-37-14, * light
         case .apricotCrush: (0xA14E25, 0xE99460) // 2024, Coloro 024-65-27, * dark
-        case .orchidFlower: (0xA0346C, 0xEC86B4) // 2022, Coloro 150-38-31, * light
+        case .popPink: (0xB5305F, 0xF39FC2) // 2027 Key Colour, Coloro 151-73-22, * dark
         case .neoMint: (0x396C3B, 0xA7DCA2) // 2020, Coloro 065-80-23, * dark
         case .monochrome: (0x000000, 0xFFFFFF)
         }
